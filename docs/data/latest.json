@@ -1,0 +1,1780 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-03T14:41:10.550339+00:00",
+  "stats": {
+    "total_from_ships": 245,
+    "total_to_ships": 58,
+    "total_warbonds": 4,
+    "matching_warbonds": 1
+  },
+  "settings": {
+    "account": {
+      "base_ship_name": "Skylark",
+      "base_ship_msrp_usd": 45,
+      "store_credit_usd": 0,
+      "owned_ccus": []
+    },
+    "target_ship": {
+      "name": "Constellation Mk IV Taurus",
+      "expected_msrp_usd": 200,
+      "deadline_date": "2027-01-27",
+      "deadline_alert_days": [
+        45,
+        30,
+        14,
+        7,
+        3,
+        1,
+        0
+      ],
+      "final_kit_secured": false
+    },
+    "filters": {
+      "min_target_msrp_usd": 45,
+      "min_target_exclusive": true,
+      "max_target_msrp_usd": 200,
+      "max_target_inclusive": true,
+      "min_discount_usd": 5,
+      "require_always_available_from": true,
+      "max_cash_outlay_usd": null,
+      "skip_owned_targets": true
+    },
+    "notifications": {
+      "notify_on_ended": false,
+      "discord": {
+        "enabled": false
+      },
+      "telegram": {
+        "enabled": false
+      }
+    },
+    "always_available_ships": [
+      "Mustang Alpha",
+      "Pulse",
+      "Pulse LX",
+      "Dragonfly Black",
+      "Mustang Beta",
+      "STV",
+      "UTV",
+      "Aurora Mk II",
+      "C8X Pisces Expedition",
+      "Cutter",
+      "Mule",
+      "X1",
+      "100i",
+      "Ursa",
+      "Cyclone",
+      "Mustang Gamma",
+      "ROC",
+      "125a",
+      "300i",
+      "Avenger Stalker",
+      "Avenger Titan",
+      "Golem",
+      "Salvation",
+      "135c",
+      "315p",
+      "C8R Pisces",
+      "Intrepid",
+      "Reliant Kore",
+      "325a",
+      "Syulen",
+      "Arrow",
+      "ROC-DS",
+      "Nomad",
+      "Gladius",
+      "Hull A",
+      "Centurion",
+      "Cutlass Black",
+      "Freelancer",
+      "C1 Spirit",
+      "Freelancer DUR",
+      "Ballista",
+      "Freelancer MAX",
+      "Mantis",
+      "F7C Hornet Mk II",
+      "Prospector",
+      "Vulture",
+      "Constellation Mk IV Taurus"
+    ]
+  },
+  "target_status": {
+    "name": "Constellation Mk IV Taurus",
+    "expected_msrp_usd": 200.0,
+    "found_in_store": true,
+    "ship_id": 46,
+    "current_msrp_cents": 20000,
+    "current_msrp_usd": 200.0,
+    "available": true,
+    "has_warbond": false,
+    "warbond_price_usd": null,
+    "deadline_date": "2027-01-27",
+    "days_until_deadline": 55,
+    "target_kit_secured": false,
+    "recommended_final_from_ships": [
+      {
+        "ship_id": 270,
+        "name": "F7C Hornet Mk II",
+        "msrp_cents": 17500,
+        "msrp_usd": 175.0,
+        "cash_cost_cents": 2500,
+        "cash_cost_usd": 25.0,
+        "is_always_available": true,
+        "is_currently_in_store": true
+      },
+      {
+        "ship_id": 109,
+        "name": "Prospector",
+        "msrp_cents": 17500,
+        "msrp_usd": 175.0,
+        "cash_cost_cents": 2500,
+        "cash_cost_usd": 25.0,
+        "is_always_available": true,
+        "is_currently_in_store": true
+      },
+      {
+        "ship_id": 165,
+        "name": "Vulture",
+        "msrp_cents": 17500,
+        "msrp_usd": 175.0,
+        "cash_cost_cents": 2500,
+        "cash_cost_usd": 25.0,
+        "is_always_available": true,
+        "is_currently_in_store": true
+      }
+    ]
+  },
+  "matching_warbonds": [
+    {
+      "deal_key": "329:19759",
+      "target_ship_id": 329,
+      "target_name": "Marauder",
+      "target_msrp_cents": 15000,
+      "target_msrp_usd": 150.0,
+      "sku_id": 19759,
+      "sku_title": "Warbond Edition",
+      "warbond_price_cents": 13500,
+      "warbond_price_usd": 135.0,
+      "discount_cents": 1500,
+      "discount_usd": 15.0,
+      "unlimited_stock": true,
+      "matches_filter": true,
+      "filter_reasons": [],
+      "roi_pct": 150.0,
+      "best_always_available_sources": [
+        {
+          "ship_id": 234,
+          "name": "C1 Spirit",
+          "msrp_cents": 12500,
+          "msrp_usd": 125.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        }
+      ],
+      "best_any_sources": [
+        {
+          "ship_id": 234,
+          "name": "C1 Spirit",
+          "msrp_cents": 12500,
+          "msrp_usd": 125.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 10,
+          "name": "350r",
+          "msrp_cents": 12500,
+          "msrp_usd": 125.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 11,
+          "name": "F7C Hornet Mk I",
+          "msrp_cents": 12500,
+          "msrp_usd": 125.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        }
+      ]
+    }
+  ],
+  "all_warbonds": [
+    {
+      "deal_key": "329:19759",
+      "target_ship_id": 329,
+      "target_name": "Marauder",
+      "target_msrp_cents": 15000,
+      "target_msrp_usd": 150.0,
+      "sku_id": 19759,
+      "sku_title": "Warbond Edition",
+      "warbond_price_cents": 13500,
+      "warbond_price_usd": 135.0,
+      "discount_cents": 1500,
+      "discount_usd": 15.0,
+      "unlimited_stock": true,
+      "matches_filter": true,
+      "filter_reasons": [],
+      "roi_pct": 150.0,
+      "best_always_available_sources": [
+        {
+          "ship_id": 234,
+          "name": "C1 Spirit",
+          "msrp_cents": 12500,
+          "msrp_usd": 125.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        }
+      ],
+      "best_any_sources": [
+        {
+          "ship_id": 234,
+          "name": "C1 Spirit",
+          "msrp_cents": 12500,
+          "msrp_usd": 125.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 10,
+          "name": "350r",
+          "msrp_cents": 12500,
+          "msrp_usd": 125.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 11,
+          "name": "F7C Hornet Mk I",
+          "msrp_cents": 12500,
+          "msrp_usd": 125.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        }
+      ]
+    },
+    {
+      "deal_key": "330:19910",
+      "target_ship_id": 330,
+      "target_name": "Hyūn",
+      "target_msrp_cents": 22000,
+      "target_msrp_usd": 220.0,
+      "sku_id": 19910,
+      "sku_title": "Warbond Edition",
+      "warbond_price_cents": 20000,
+      "warbond_price_usd": 200.0,
+      "discount_cents": 2000,
+      "discount_usd": 20.0,
+      "unlimited_stock": true,
+      "matches_filter": false,
+      "filter_reasons": [
+        "정가 $220 > 최대 $200"
+      ],
+      "roi_pct": 80.0,
+      "best_always_available_sources": [
+        {
+          "ship_id": 270,
+          "name": "F7C Hornet Mk II",
+          "msrp_cents": 17500,
+          "msrp_usd": 175.0,
+          "cash_cost_cents": 2500,
+          "cash_cost_usd": 25.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 109,
+          "name": "Prospector",
+          "msrp_cents": 17500,
+          "msrp_usd": 175.0,
+          "cash_cost_cents": 2500,
+          "cash_cost_usd": 25.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 165,
+          "name": "Vulture",
+          "msrp_cents": 17500,
+          "msrp_usd": 175.0,
+          "cash_cost_cents": 2500,
+          "cash_cost_usd": 25.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        }
+      ],
+      "best_any_sources": [
+        {
+          "ship_id": 226,
+          "name": "RAFT",
+          "msrp_cents": 19000,
+          "msrp_usd": 190.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 256,
+          "name": "Zeus Mk II MR",
+          "msrp_cents": 19000,
+          "msrp_usd": 190.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        }
+      ]
+    },
+    {
+      "deal_key": "244:19834",
+      "target_ship_id": 244,
+      "target_name": "Galaxy",
+      "target_msrp_cents": 40000,
+      "target_msrp_usd": 400.0,
+      "sku_id": 19834,
+      "sku_title": "Warbond Edition",
+      "warbond_price_cents": 36000,
+      "warbond_price_usd": 360.0,
+      "discount_cents": 4000,
+      "discount_usd": 40.0,
+      "unlimited_stock": true,
+      "matches_filter": false,
+      "filter_reasons": [
+        "정가 $400 > 최대 $200"
+      ],
+      "roi_pct": 25.0,
+      "best_always_available_sources": [
+        {
+          "ship_id": 46,
+          "name": "Constellation Mk IV Taurus",
+          "msrp_cents": 20000,
+          "msrp_usd": 200.0,
+          "cash_cost_cents": 16000,
+          "cash_cost_usd": 160.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        }
+      ],
+      "best_any_sources": [
+        {
+          "ship_id": 299,
+          "name": "Asgard",
+          "msrp_cents": 35000,
+          "msrp_usd": 350.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 49,
+          "name": "Constellation Mk IV Phoenix",
+          "msrp_cents": 35000,
+          "msrp_usd": 350.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 103,
+          "name": "Crucible",
+          "msrp_cents": 35000,
+          "msrp_usd": 350.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 97,
+          "name": "Endeavor",
+          "msrp_cents": 35000,
+          "msrp_usd": 350.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 93,
+          "name": "Glaive",
+          "msrp_cents": 35000,
+          "msrp_usd": 350.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 282,
+          "name": "Paladin",
+          "msrp_cents": 35000,
+          "msrp_usd": 350.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        }
+      ]
+    },
+    {
+      "deal_key": "224:19766",
+      "target_ship_id": 224,
+      "target_name": "Liberator",
+      "target_msrp_cents": 60000,
+      "target_msrp_usd": 600.0,
+      "sku_id": 19766,
+      "sku_title": "Warbond Edition",
+      "warbond_price_cents": 52500,
+      "warbond_price_usd": 525.0,
+      "discount_cents": 7500,
+      "discount_usd": 75.0,
+      "unlimited_stock": true,
+      "matches_filter": false,
+      "filter_reasons": [
+        "정가 $600 > 최대 $200"
+      ],
+      "roi_pct": 23.1,
+      "best_always_available_sources": [
+        {
+          "ship_id": 46,
+          "name": "Constellation Mk IV Taurus",
+          "msrp_cents": 20000,
+          "msrp_usd": 200.0,
+          "cash_cost_cents": 32500,
+          "cash_cost_usd": 325.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        }
+      ],
+      "best_any_sources": [
+        {
+          "ship_id": 163,
+          "name": "M2 Hercules",
+          "msrp_cents": 52000,
+          "msrp_usd": 520.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        }
+      ]
+    }
+  ],
+  "catalog": {
+    "from_ships": [
+      {
+        "id": 1,
+        "name": "Aurora Mk I ES",
+        "msrp_cents": 2000
+      },
+      {
+        "id": 92,
+        "name": "P-52 Merlin",
+        "msrp_cents": 2500
+      },
+      {
+        "id": 4,
+        "name": "Aurora Mk I MR",
+        "msrp_cents": 3000
+      },
+      {
+        "id": 229,
+        "name": "HoverQuad",
+        "msrp_cents": 3000
+      },
+      {
+        "id": 65,
+        "name": "Mustang Alpha",
+        "msrp_cents": 3000
+      },
+      {
+        "id": 172,
+        "name": "Mustang Alpha Vindicator",
+        "msrp_cents": 3000
+      },
+      {
+        "id": 271,
+        "name": "Pulse",
+        "msrp_cents": 3000
+      },
+      {
+        "id": 272,
+        "name": "Pulse LX",
+        "msrp_cents": 3000
+      },
+      {
+        "id": 3,
+        "name": "Aurora Mk I LX",
+        "msrp_cents": 3500
+      },
+      {
+        "id": 114,
+        "name": "MPUV Cargo",
+        "msrp_cents": 3500
+      },
+      {
+        "id": 104,
+        "name": "P-72 Archimedes",
+        "msrp_cents": 3500
+      },
+      {
+        "id": 182,
+        "name": "Ranger CV",
+        "msrp_cents": 3500
+      },
+      {
+        "id": 180,
+        "name": "Ranger RC",
+        "msrp_cents": 3500
+      },
+      {
+        "id": 277,
+        "name": "ATLS",
+        "msrp_cents": 4000
+      },
+      {
+        "id": 6,
+        "name": "Aurora Mk I LN",
+        "msrp_cents": 4000
+      },
+      {
+        "id": 112,
+        "name": "Dragonfly Black",
+        "msrp_cents": 4000
+      },
+      {
+        "id": 111,
+        "name": "Dragonfly Yellowjacket",
+        "msrp_cents": 4000
+      },
+      {
+        "id": 113,
+        "name": "MPUV Personnel",
+        "msrp_cents": 4000
+      },
+      {
+        "id": 268,
+        "name": "MPUV Tractor",
+        "msrp_cents": 4000
+      },
+      {
+        "id": 66,
+        "name": "Mustang Beta",
+        "msrp_cents": 4000
+      },
+      {
+        "id": 207,
+        "name": "P-72 Archimedes Emerald",
+        "msrp_cents": 4000
+      },
+      {
+        "id": 181,
+        "name": "Ranger TR",
+        "msrp_cents": 4000
+      },
+      {
+        "id": 240,
+        "name": "STV",
+        "msrp_cents": 4000
+      },
+      {
+        "id": 314,
+        "name": "UTV",
+        "msrp_cents": 4000
+      },
+      {
+        "id": 296,
+        "name": "ATLS GEO",
+        "msrp_cents": 4500
+      },
+      {
+        "id": 5,
+        "name": "Aurora Mk I CL",
+        "msrp_cents": 4500
+      },
+      {
+        "id": 312,
+        "name": "Aurora Mk II",
+        "msrp_cents": 4500
+      },
+      {
+        "id": 192,
+        "name": "C8X Pisces Expedition",
+        "msrp_cents": 4500
+      },
+      {
+        "id": 281,
+        "name": "CSV-SM",
+        "msrp_cents": 4500
+      },
+      {
+        "id": 242,
+        "name": "Cutter",
+        "msrp_cents": 4500
+      },
+      {
+        "id": 231,
+        "name": "Mule",
+        "msrp_cents": 4500
+      },
+      {
+        "id": 131,
+        "name": "Nox",
+        "msrp_cents": 4500
+      },
+      {
+        "id": 132,
+        "name": "Nox Kue",
+        "msrp_cents": 4500
+      },
+      {
+        "id": 326,
+        "name": "Skylark",
+        "msrp_cents": 4500
+      },
+      {
+        "id": 143,
+        "name": "X1",
+        "msrp_cents": 4500
+      },
+      {
+        "id": 159,
+        "name": "100i",
+        "msrp_cents": 5000
+      },
+      {
+        "id": 123,
+        "name": "85X",
+        "msrp_cents": 5000
+      },
+      {
+        "id": 327,
+        "name": "ATLS IKTI Akuma",
+        "msrp_cents": 5000
+      },
+      {
+        "id": 266,
+        "name": "Cutter Rambler",
+        "msrp_cents": 5000
+      },
+      {
+        "id": 259,
+        "name": "Cutter Scout",
+        "msrp_cents": 5000
+      },
+      {
+        "id": 306,
+        "name": "MDC",
+        "msrp_cents": 5000
+      },
+      {
+        "id": 297,
+        "name": "MTC",
+        "msrp_cents": 5000
+      },
+      {
+        "id": 139,
+        "name": "Ursa",
+        "msrp_cents": 5000
+      },
+      {
+        "id": 145,
+        "name": "X1 Velocity",
+        "msrp_cents": 5000
+      },
+      {
+        "id": 134,
+        "name": "Cyclone",
+        "msrp_cents": 5500
+      },
+      {
+        "id": 246,
+        "name": "Fury",
+        "msrp_cents": 5500
+      },
+      {
+        "id": 250,
+        "name": "Fury LX",
+        "msrp_cents": 5500
+      },
+      {
+        "id": 248,
+        "name": "Fury MX",
+        "msrp_cents": 5500
+      },
+      {
+        "id": 67,
+        "name": "Mustang Gamma",
+        "msrp_cents": 5500
+      },
+      {
+        "id": 318,
+        "name": "Pitbull",
+        "msrp_cents": 5500
+      },
+      {
+        "id": 214,
+        "name": "ROC",
+        "msrp_cents": 5500
+      },
+      {
+        "id": 179,
+        "name": "Ursa Fortuna",
+        "msrp_cents": 5500
+      },
+      {
+        "id": 147,
+        "name": "X1 Force",
+        "msrp_cents": 5500
+      },
+      {
+        "id": 160,
+        "name": "125a",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 7,
+        "name": "300i",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 313,
+        "name": "Aurora Mk I SE",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 100,
+        "name": "Avenger Stalker",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 102,
+        "name": "Avenger Titan",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 208,
+        "name": "G12",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 209,
+        "name": "G12r",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 295,
+        "name": "Golem",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 245,
+        "name": "Lynx",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 307,
+        "name": "Salvation",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 319,
+        "name": "Starlite",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 273,
+        "name": "Ursa Medivac",
+        "msrp_cents": 6000
+      },
+      {
+        "id": 161,
+        "name": "135c",
+        "msrp_cents": 6500
+      },
+      {
+        "id": 8,
+        "name": "315p",
+        "msrp_cents": 6500
+      },
+      {
+        "id": 241,
+        "name": "C8R Pisces",
+        "msrp_cents": 6500
+      },
+      {
+        "id": 136,
+        "name": "Cyclone RC",
+        "msrp_cents": 6500
+      },
+      {
+        "id": 137,
+        "name": "Cyclone RN",
+        "msrp_cents": 6500
+      },
+      {
+        "id": 135,
+        "name": "Cyclone TR",
+        "msrp_cents": 6500
+      },
+      {
+        "id": 210,
+        "name": "G12a",
+        "msrp_cents": 6500
+      },
+      {
+        "id": 280,
+        "name": "Intrepid",
+        "msrp_cents": 6500
+      },
+      {
+        "id": 69,
+        "name": "Mustang Delta",
+        "msrp_cents": 6500
+      },
+      {
+        "id": 90,
+        "name": "Reliant Kore",
+        "msrp_cents": 6500
+      },
+      {
+        "id": 9,
+        "name": "325a",
+        "msrp_cents": 7000
+      },
+      {
+        "id": 265,
+        "name": "Syulen",
+        "msrp_cents": 7000
+      },
+      {
+        "id": 173,
+        "name": "Arrow",
+        "msrp_cents": 7500
+      },
+      {
+        "id": 124,
+        "name": "Avenger Titan Renegade",
+        "msrp_cents": 7500
+      },
+      {
+        "id": 218,
+        "name": "Cyclone MT",
+        "msrp_cents": 7500
+      },
+      {
+        "id": 107,
+        "name": "Reliant Tana",
+        "msrp_cents": 7500
+      },
+      {
+        "id": 219,
+        "name": "ROC-DS",
+        "msrp_cents": 7500
+      },
+      {
+        "id": 138,
+        "name": "Cyclone AA",
+        "msrp_cents": 8000
+      },
+      {
+        "id": 216,
+        "name": "Nomad",
+        "msrp_cents": 8000
+      },
+      {
+        "id": 225,
+        "name": "Spartan",
+        "msrp_cents": 8000
+      },
+      {
+        "id": 101,
+        "name": "Avenger Warlock",
+        "msrp_cents": 8500
+      },
+      {
+        "id": 61,
+        "name": "Herald",
+        "msrp_cents": 8500
+      },
+      {
+        "id": 106,
+        "name": "Reliant Sen",
+        "msrp_cents": 8500
+      },
+      {
+        "id": 60,
+        "name": "Gladius",
+        "msrp_cents": 9000
+      },
+      {
+        "id": 309,
+        "name": "Golem OX",
+        "msrp_cents": 9000
+      },
+      {
+        "id": 249,
+        "name": "Storm",
+        "msrp_cents": 9000
+      },
+      {
+        "id": 105,
+        "name": "Reliant Mako",
+        "msrp_cents": 9500
+      },
+      {
+        "id": 150,
+        "name": "Hawk",
+        "msrp_cents": 10000
+      },
+      {
+        "id": 84,
+        "name": "Hull A",
+        "msrp_cents": 10000
+      },
+      {
+        "id": 302,
+        "name": "L-21 Wolf",
+        "msrp_cents": 10000
+      },
+      {
+        "id": 22,
+        "name": "M50",
+        "msrp_cents": 10000
+      },
+      {
+        "id": 264,
+        "name": "Storm AA",
+        "msrp_cents": 10000
+      },
+      {
+        "id": 321,
+        "name": "Basher",
+        "msrp_cents": 11000
+      },
+      {
+        "id": 110,
+        "name": "Buccaneer",
+        "msrp_cents": 11000
+      },
+      {
+        "id": 233,
+        "name": "Centurion",
+        "msrp_cents": 11000
+      },
+      {
+        "id": 56,
+        "name": "Cutlass Black",
+        "msrp_cents": 11000
+      },
+      {
+        "id": 16,
+        "name": "Freelancer",
+        "msrp_cents": 11000
+      },
+      {
+        "id": 188,
+        "name": "Gladius Pirate Edition",
+        "msrp_cents": 11000
+      },
+      {
+        "id": 121,
+        "name": "Gladius Valiant",
+        "msrp_cents": 11000
+      },
+      {
+        "id": 211,
+        "name": "Talon",
+        "msrp_cents": 11500
+      },
+      {
+        "id": 212,
+        "name": "Talon Shrike",
+        "msrp_cents": 11500
+      },
+      {
+        "id": 305,
+        "name": "L-22 Alpha Wolf",
+        "msrp_cents": 12000
+      },
+      {
+        "id": 232,
+        "name": "Legionnaire",
+        "msrp_cents": 12000
+      },
+      {
+        "id": 154,
+        "name": "Nova",
+        "msrp_cents": 12000
+      },
+      {
+        "id": 10,
+        "name": "350r",
+        "msrp_cents": 12500
+      },
+      {
+        "id": 234,
+        "name": "C1 Spirit",
+        "msrp_cents": 12500
+      },
+      {
+        "id": 11,
+        "name": "F7C Hornet Mk I",
+        "msrp_cents": 12500
+      },
+      {
+        "id": 57,
+        "name": "Cutlass Red",
+        "msrp_cents": 13500
+      },
+      {
+        "id": 31,
+        "name": "Freelancer DUR",
+        "msrp_cents": 13500
+      },
+      {
+        "id": 185,
+        "name": "Anvil Ballista Dunestalker",
+        "msrp_cents": 14000
+      },
+      {
+        "id": 184,
+        "name": "Anvil Ballista Snowblind",
+        "msrp_cents": 14000
+      },
+      {
+        "id": 183,
+        "name": "Ballista",
+        "msrp_cents": 14000
+      },
+      {
+        "id": 13,
+        "name": "F7C-S Hornet Ghost Mk I",
+        "msrp_cents": 14000
+      },
+      {
+        "id": 126,
+        "name": "Razor",
+        "msrp_cents": 14500
+      },
+      {
+        "id": 308,
+        "name": "Clipper",
+        "msrp_cents": 15000
+      },
+      {
+        "id": 239,
+        "name": "E1 Spirit",
+        "msrp_cents": 15000
+      },
+      {
+        "id": 230,
+        "name": "Expanse",
+        "msrp_cents": 15000
+      },
+      {
+        "id": 14,
+        "name": "F7C-R Hornet Tracker Mk I",
+        "msrp_cents": 15000
+      },
+      {
+        "id": 32,
+        "name": "Freelancer MAX",
+        "msrp_cents": 15000
+      },
+      {
+        "id": 189,
+        "name": "Mantis",
+        "msrp_cents": 15000
+      },
+      {
+        "id": 329,
+        "name": "Marauder",
+        "msrp_cents": 15000
+      },
+      {
+        "id": 158,
+        "name": "Razor LX",
+        "msrp_cents": 15000
+      },
+      {
+        "id": 304,
+        "name": "Shiv",
+        "msrp_cents": 15000
+      },
+      {
+        "id": 157,
+        "name": "Razor EX",
+        "msrp_cents": 15500
+      },
+      {
+        "id": 64,
+        "name": "Gladiator",
+        "msrp_cents": 16500
+      },
+      {
+        "id": 176,
+        "name": "SRV",
+        "msrp_cents": 16500
+      },
+      {
+        "id": 58,
+        "name": "Cutlass Blue",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 270,
+        "name": "F7C Hornet Mk II",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 122,
+        "name": "F7C Hornet Wildfire Mk I",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 288,
+        "name": "Fortune",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 33,
+        "name": "Freelancer MIS",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 35,
+        "name": "Khartu-al",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 109,
+        "name": "Prospector",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 99,
+        "name": "Retaliator",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 322,
+        "name": "S-65 Stingray",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 98,
+        "name": "Sabre",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 165,
+        "name": "Vulture",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 257,
+        "name": "Zeus Mk II CL",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 251,
+        "name": "Zeus Mk II ES",
+        "msrp_cents": 17500
+      },
+      {
+        "id": 15,
+        "name": "F7C-M Super Hornet Mk I",
+        "msrp_cents": 18000
+      },
+      {
+        "id": 284,
+        "name": "F7C-R Hornet Tracker Mk II",
+        "msrp_cents": 18500
+      },
+      {
+        "id": 285,
+        "name": "F7C-S Hornet Ghost Mk II",
+        "msrp_cents": 18500
+      },
+      {
+        "id": 120,
+        "name": "Sabre Comet",
+        "msrp_cents": 18500
+      },
+      {
+        "id": 267,
+        "name": "Sabre Firebird",
+        "msrp_cents": 18500
+      },
+      {
+        "id": 276,
+        "name": "Sabre Peregrine",
+        "msrp_cents": 18500
+      },
+      {
+        "id": 328,
+        "name": "Sabre Raven EX",
+        "msrp_cents": 18500
+      },
+      {
+        "id": 226,
+        "name": "RAFT",
+        "msrp_cents": 19000
+      },
+      {
+        "id": 256,
+        "name": "Zeus Mk II MR",
+        "msrp_cents": 19000
+      },
+      {
+        "id": 237,
+        "name": "A1 Spirit",
+        "msrp_cents": 20000
+      },
+      {
+        "id": 46,
+        "name": "Constellation Mk IV Taurus",
+        "msrp_cents": 20000
+      },
+      {
+        "id": 177,
+        "name": "F7C-M Super Hornet Heartseeker Mk I",
+        "msrp_cents": 20000
+      },
+      {
+        "id": 155,
+        "name": "Vulcan",
+        "msrp_cents": 20000
+      },
+      {
+        "id": 128,
+        "name": "Hurricane",
+        "msrp_cents": 21000
+      },
+      {
+        "id": 129,
+        "name": "Defender",
+        "msrp_cents": 22000
+      },
+      {
+        "id": 310,
+        "name": "Hermes",
+        "msrp_cents": 22000
+      },
+      {
+        "id": 330,
+        "name": "Hyūn",
+        "msrp_cents": 22000
+      },
+      {
+        "id": 115,
+        "name": "Terrapin",
+        "msrp_cents": 22000
+      },
+      {
+        "id": 283,
+        "name": "Terrapin Medic",
+        "msrp_cents": 22000
+      },
+      {
+        "id": 243,
+        "name": "Scorpius Antares",
+        "msrp_cents": 23000
+      },
+      {
+        "id": 228,
+        "name": "Cutlass Steel",
+        "msrp_cents": 23500
+      },
+      {
+        "id": 45,
+        "name": "Constellation Mk IV Andromeda",
+        "msrp_cents": 24000
+      },
+      {
+        "id": 293,
+        "name": "F7C-M Super Hornet Mk II",
+        "msrp_cents": 24000
+      },
+      {
+        "id": 174,
+        "name": "San'tok.yāi",
+        "msrp_cents": 24000
+      },
+      {
+        "id": 221,
+        "name": "Scorpius",
+        "msrp_cents": 24000
+      },
+      {
+        "id": 127,
+        "name": "Vanguard Hoplite",
+        "msrp_cents": 24000
+      },
+      {
+        "id": 223,
+        "name": "400i",
+        "msrp_cents": 25000
+      },
+      {
+        "id": 198,
+        "name": "Ares Inferno",
+        "msrp_cents": 25000
+      },
+      {
+        "id": 200,
+        "name": "Ares Ion",
+        "msrp_cents": 25000
+      },
+      {
+        "id": 178,
+        "name": "Corsair",
+        "msrp_cents": 25000
+      },
+      {
+        "id": 286,
+        "name": "Guardian",
+        "msrp_cents": 25000
+      },
+      {
+        "id": 278,
+        "name": "Starlancer MAX",
+        "msrp_cents": 25000
+      },
+      {
+        "id": 166,
+        "name": "Apollo Triage",
+        "msrp_cents": 26000
+      },
+      {
+        "id": 287,
+        "name": "Guardian QI",
+        "msrp_cents": 26000
+      },
+      {
+        "id": 168,
+        "name": "Mercury",
+        "msrp_cents": 26000
+      },
+      {
+        "id": 301,
+        "name": "Meteor",
+        "msrp_cents": 26000
+      },
+      {
+        "id": 75,
+        "name": "Vanguard Warden",
+        "msrp_cents": 26000
+      },
+      {
+        "id": 108,
+        "name": "Blade",
+        "msrp_cents": 27500
+      },
+      {
+        "id": 96,
+        "name": "Vanguard Sentinel",
+        "msrp_cents": 27500
+      },
+      {
+        "id": 85,
+        "name": "Hull B",
+        "msrp_cents": 28000
+      },
+      {
+        "id": 167,
+        "name": "Apollo Medivac",
+        "msrp_cents": 29000
+      },
+      {
+        "id": 298,
+        "name": "Guardian MX",
+        "msrp_cents": 29000
+      },
+      {
+        "id": 95,
+        "name": "Vanguard Harbinger",
+        "msrp_cents": 29000
+      },
+      {
+        "id": 325,
+        "name": "Constellation Mk V Centaurus",
+        "msrp_cents": 30000
+      },
+      {
+        "id": 130,
+        "name": "Eclipse",
+        "msrp_cents": 30000
+      },
+      {
+        "id": 315,
+        "name": "M80",
+        "msrp_cents": 30000
+      },
+      {
+        "id": 300,
+        "name": "Prowler Utility",
+        "msrp_cents": 30000
+      },
+      {
+        "id": 26,
+        "name": "Scythe",
+        "msrp_cents": 30000
+      },
+      {
+        "id": 88,
+        "name": "Starfarer",
+        "msrp_cents": 30000
+      },
+      {
+        "id": 202,
+        "name": "Argo Mole Carbon Edition",
+        "msrp_cents": 31500
+      },
+      {
+        "id": 203,
+        "name": "Argo Mole Talus Edition",
+        "msrp_cents": 31500
+      },
+      {
+        "id": 47,
+        "name": "Constellation Mk IV Aquila",
+        "msrp_cents": 31500
+      },
+      {
+        "id": 201,
+        "name": "MOLE",
+        "msrp_cents": 31500
+      },
+      {
+        "id": 311,
+        "name": "MOTH",
+        "msrp_cents": 31500
+      },
+      {
+        "id": 303,
+        "name": "Stinger",
+        "msrp_cents": 31500
+      },
+      {
+        "id": 24,
+        "name": "Caterpillar",
+        "msrp_cents": 33000
+      },
+      {
+        "id": 59,
+        "name": "Redeemer",
+        "msrp_cents": 33000
+      },
+      {
+        "id": 89,
+        "name": "Starfarer Gemini",
+        "msrp_cents": 34000
+      },
+      {
+        "id": 299,
+        "name": "Asgard",
+        "msrp_cents": 35000
+      },
+      {
+        "id": 49,
+        "name": "Constellation Mk IV Phoenix",
+        "msrp_cents": 35000
+      },
+      {
+        "id": 103,
+        "name": "Crucible",
+        "msrp_cents": 35000
+      },
+      {
+        "id": 97,
+        "name": "Endeavor",
+        "msrp_cents": 35000
+      },
+      {
+        "id": 93,
+        "name": "Glaive",
+        "msrp_cents": 35000
+      },
+      {
+        "id": 282,
+        "name": "Paladin",
+        "msrp_cents": 35000
+      },
+      {
+        "id": 279,
+        "name": "Starlancer TAC",
+        "msrp_cents": 37500
+      },
+      {
+        "id": 169,
+        "name": "Valkyrie",
+        "msrp_cents": 37500
+      },
+      {
+        "id": 171,
+        "name": "Valkyrie Liberator Edition",
+        "msrp_cents": 37500
+      },
+      {
+        "id": 162,
+        "name": "C2 Hercules",
+        "msrp_cents": 40000
+      },
+      {
+        "id": 244,
+        "name": "Galaxy",
+        "msrp_cents": 40000
+      },
+      {
+        "id": 91,
+        "name": "Genesis",
+        "msrp_cents": 40000
+      },
+      {
+        "id": 222,
+        "name": "Railen",
+        "msrp_cents": 40000
+      },
+      {
+        "id": 51,
+        "name": "Reclaimer",
+        "msrp_cents": 40000
+      },
+      {
+        "id": 320,
+        "name": "Tyilui",
+        "msrp_cents": 42500
+      },
+      {
+        "id": 140,
+        "name": "600i Touring",
+        "msrp_cents": 43500
+      },
+      {
+        "id": 117,
+        "name": "Prowler",
+        "msrp_cents": 44000
+      },
+      {
+        "id": 141,
+        "name": "600i Explorer",
+        "msrp_cents": 47500
+      },
+      {
+        "id": 41,
+        "name": "Hull C",
+        "msrp_cents": 50000
+      },
+      {
+        "id": 163,
+        "name": "M2 Hercules",
+        "msrp_cents": 52000
+      },
+      {
+        "id": 86,
+        "name": "Hull D",
+        "msrp_cents": 55000
+      },
+      {
+        "id": 260,
+        "name": "Arrastra",
+        "msrp_cents": 57500
+      },
+      {
+        "id": 62,
+        "name": "Carrack",
+        "msrp_cents": 60000
+      },
+      {
+        "id": 274,
+        "name": "Ironclad",
+        "msrp_cents": 60000
+      },
+      {
+        "id": 224,
+        "name": "Liberator",
+        "msrp_cents": 60000
+      },
+      {
+        "id": 204,
+        "name": "Carrack w/C8X",
+        "msrp_cents": 62000
+      },
+      {
+        "id": 206,
+        "name": "Carrack Expedition",
+        "msrp_cents": 62500
+      },
+      {
+        "id": 205,
+        "name": "Carrack Expedition w/C8X",
+        "msrp_cents": 64500
+      },
+      {
+        "id": 275,
+        "name": "Ironclad Assault",
+        "msrp_cents": 65000
+      },
+      {
+        "id": 36,
+        "name": "Merchantman",
+        "msrp_cents": 65000
+      },
+      {
+        "id": 71,
+        "name": "Orion",
+        "msrp_cents": 65000
+      },
+      {
+        "id": 227,
+        "name": "Odyssey",
+        "msrp_cents": 70000
+      },
+      {
+        "id": 151,
+        "name": "Hammerhead",
+        "msrp_cents": 72500
+      },
+      {
+        "id": 186,
+        "name": "Nautilus",
+        "msrp_cents": 72500
+      },
+      {
+        "id": 187,
+        "name": "Nautilus Solstice Edition",
+        "msrp_cents": 72500
+      },
+      {
+        "id": 164,
+        "name": "A2 Hercules",
+        "msrp_cents": 75000
+      },
+      {
+        "id": 87,
+        "name": "Hull E",
+        "msrp_cents": 75000
+      },
+      {
+        "id": 316,
+        "name": "Tiburon",
+        "msrp_cents": 77500
+      },
+      {
+        "id": 217,
+        "name": "Perseus",
+        "msrp_cents": 80000
+      },
+      {
+        "id": 149,
+        "name": "Pioneer",
+        "msrp_cents": 92500
+      },
+      {
+        "id": 55,
+        "name": "890 Jump",
+        "msrp_cents": 95000
+      },
+      {
+        "id": 116,
+        "name": "Polaris",
+        "msrp_cents": 97500
+      },
+      {
+        "id": 28,
+        "name": "Idris-P",
+        "msrp_cents": 190000
+      }
+    ],
+    "available_to_ship_ids": [
+      7,
+      8,
+      9,
+      16,
+      31,
+      32,
+      45,
+      46,
+      47,
+      56,
+      60,
+      65,
+      66,
+      67,
+      84,
+      90,
+      100,
+      102,
+      109,
+      112,
+      134,
+      139,
+      143,
+      159,
+      160,
+      161,
+      165,
+      173,
+      183,
+      189,
+      192,
+      201,
+      214,
+      216,
+      219,
+      224,
+      231,
+      233,
+      234,
+      240,
+      241,
+      242,
+      244,
+      265,
+      270,
+      271,
+      272,
+      280,
+      295,
+      301,
+      302,
+      307,
+      312,
+      314,
+      325,
+      326,
+      329,
+      330
+    ]
+  },
+  "recent_events": [
+    {
+      "timestamp_utc": "2026-12-03T14:41:10.550339+00:00",
+      "kind": "NEW_WARBOND",
+      "severity": "deal",
+      "title": "[신규 워본드 CCU] Marauder (-$15)",
+      "summary": "C1 Spirit ($125) -> Marauder ($135 WB / 정가 $150, 실결제 $10, 할인 $15)"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "initialized": true,
+  "last_checked_utc": "2026-12-03T14:41:10.550339+00:00",
+  "active_deals": {
+    "329:19759": {
+      "target_ship_id": 329,
+      "target_name": "Marauder",
+      "target_msrp_cents": 15000,
+      "sku_id": 19759,
+      "sku_title": "Warbond Edition",
+      "warbond_price_cents": 13500,
+      "discount_cents": 1500,
+      "recommended_from": "C1 Spirit",
+      "recommended_from_msrp_cents": 12500,
+      "cash_cost_cents": 1000
+    }
+  },
+  "target_ship": {
+    "name": "Constellation Mk IV Taurus",
+    "found_in_store": true,
+    "available": true,
+    "current_msrp_cents": 20000,
+    "has_warbond": false,
+    "warbond_price_cents": null
+  },
+  "sent_deadline_milestones": [],
+  "recent_events": [
+    {
+      "timestamp_utc": "2026-12-03T14:41:10.550339+00:00",
+      "kind": "NEW_WARBOND",
+      "severity": "deal",
+      "title": "[신규 워본드 CCU] Marauder (-$15)",
+      "summary": "C1 Spirit ($125) -> Marauder ($135 WB / 정가 $150, 실결제 $10, 할인 $15)"
+    }
+  ]
+}

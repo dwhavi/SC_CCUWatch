@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SC_CCUWatch — Star Citizen Warbond CCU 대시보드</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">SC</div>
+        <div>
+          <h1 class="brand-title">SC_CCUWatch</h1>
+          <p class="brand-sub">Star Citizen Warbond CCU 모니터 &amp; 설정 콘솔</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="syncBadge" class="badge badge-muted">데이터 로딩 중...</span>
+        <span id="dirtyBadge" class="badge badge-warn hidden">미저장 설정 변경 있음</span>
+        <button id="btnReloadData" class="btn btn-ghost" type="button" title="최신 JSON 다시 불러오기">
+          새로고침
+        </button>
+        <a class="btn btn-primary" href="https://robertsspaceindustries.com/pledge" target="_blank" rel="noopener noreferrer">
+          RSI 스토어 열기 ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="메인 탐색">
+    <div class="tabbar-inner">
+      <button class="tab-btn active" data-tab="dashboard" type="button">📊 CCU 조회 대시보드</button>
+      <button class="tab-btn" data-tab="chain" type="button">🔗 내 CCU 체인</button>
+      <button class="tab-btn" data-tab="settings" type="button">⚙️ 필터 &amp; GitHub 설정</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="toastArea" class="toast-area" aria-live="polite"></div>
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <article class="card kpi-card">
+          <div class="kpi-label">조건 일치 워본드</div>
+          <div class="kpi-value accent-green" id="kpiMatching">-</div>
+          <div class="kpi-meta" id="kpiAllWarbonds">스토어 전체 워본드 -건</div>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="kpi-label">목표 함선 상태</div>
+          <div class="kpi-value" id="kpiTargetName">-</div>
+          <div class="kpi-meta" id="kpiTargetStatus">-</div>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="kpi-label">단종 카운트다운</div>
+          <div class="kpi-value accent-amber" id="kpiDeadline">-</div>
+          <div class="kpi-meta" id="kpiDeadlineSub">-</div>
+        </article>
+
+        <article class="card kpi-card">
+          <div class="kpi-label">내 CCU 체인 절감</div>
+          <div class="kpi-value accent-cyan" id="kpiSavings">$0</div>
+          <div class="kpi-meta" id="kpiChainSummary">출발 자산 로딩 중...</div>
+        </article>
+      </div>
+
+      <!-- Target Ship Monitor Banner -->
+      <section class="card target-banner" id="targetBanner">
+        <div class="section-header">
+          <div>
+            <h2>🎯 목표 함선 &amp; 최종 업그레이드 킷 감시</h2>
+            <p class="muted" id="targetBannerDesc">목표 함선 정보를 불러오는 중입니다.</p>
+          </div>
+          <div id="targetKitBadge" class="badge badge-warn">최종 킷 미확보</div>
+        </div>
+        <div id="finalKitOptions" class="chip-row"></div>
+      </section>
+
+      <!-- Matching Warbond CCUs -->
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2>🟢 필터 조건 일치 워본드 CCU</h2>
+            <p class="muted" id="activeFilterSummary">현재 필터 기준</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" data-jump-tab="settings">필터 수정</button>
+        </div>
+        <div id="matchingDealsContainer" class="deals-grid"></div>
+      </section>
+
+      <!-- All Store Warbonds -->
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2>🛰️ 스토어 전체 워본드 CCU</h2>
+            <p class="muted">현재 RSI Pledge Store에서 판매 중인 모든 워본드 업그레이드 목록입니다.</p>
+          </div>
+          <div class="toolbar">
+            <input id="warbondSearch" class="input input-sm" type="search" placeholder="함선명 검색..." />
+            <label class="checkbox-inline">
+              <input id="onlyMatchingToggle" type="checkbox" />
+              <span>일치 항목만</span>
+            </label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>상태</th>
+                <th>목표 함선</th>
+                <th class="num">정가</th>
+                <th class="num">워본드가</th>
+                <th class="num">할인</th>
+                <th>추천 출발 함선</th>
+                <th class="num">실결제</th>
+                <th class="num">효율</th>
+                <th>비고 / 액션</th>
+              </tr>
+            </thead>
+            <tbody id="allWarbondsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Recent Alert History -->
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2>🔔 최근 감지·알림 이력</h2>
+            <p class="muted">GitHub Actions 또는 크론잡에서 감지된 최근 이벤트입니다.</p>
+          </div>
+        </div>
+        <div id="recentEventsList" class="timeline"></div>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 2: OWNED CCU CHAIN ==================== -->
+    <section id="tab-chain" class="tab-panel">
+      <div class="two-col">
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h2>➕ 보유 CCU 추가</h2>
+              <p class="muted">구매한 워본드/일반 CCU를 기록하면 대시보드에서 중복 알림을 제외하고 누적 절감액을 계산합니다.</p>
+            </div>
+          </div>
+
+          <form id="addCcuForm" class="form-stack">
+            <div class="form-row">
+              <label class="field">
+                <span>출발 함선 (From)</span>
+                <input id="ccuFromInput" class="input" list="shipCatalogList" placeholder="예: C1 Spirit" required />
+              </label>
+              <label class="field">
+                <span>도착 함선 (To)</span>
+                <input id="ccuToInput" class="input" list="shipCatalogList" placeholder="예: Marauder" required />
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="field">
+                <span>실결제 금액 (USD)</span>
+                <input id="ccuPaidInput" class="input" type="number" min="0" step="1" placeholder="예: 10" required />
+              </label>
+              <label class="field">
+                <span>메모 (선택)</span>
+                <input id="ccuNoteInput" class="input" type="text" placeholder="예: 2026 IAE 워본드" />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">CCU 목록에 추가</button>
+              <button class="btn btn-ghost" type="button" data-jump-tab="settings">GitHub에 저장하러 가기 →</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h2>📈 체인 진행 요약</h2>
+              <p class="muted">출발 자산에서 목표 함선까지의 예상 비용과 절감액입니다.</p>
+            </div>
+          </div>
+          <div id="chainSummaryBox" class="summary-list"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2>📦 보유 중인 CCU 목록</h2>
+            <p class="muted">항목을 변경한 뒤 상단 또는 설정 탭에서 <code>settings.json</code>을 GitHub에 저장하면 자동화 감시에도 반영됩니다.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>출발 함선 (정가)</th>
+                <th>도착 함선 (정가)</th>
+                <th class="num">정가 차액</th>
+                <th class="num">실결제액</th>
+                <th class="num">절감액</th>
+                <th>메모</th>
+                <th>관리</th>
+              </tr>
+            </thead>
+            <tbody id="ownedCcusBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 3: SETTINGS & GITHUB SYNC ==================== -->
+    <section id="tab-settings" class="tab-panel">
+      <!-- GitHub Direct Sync Panel -->
+      <section class="card sync-card">
+        <div class="section-header">
+          <div>
+            <h2>☁️ GitHub 저장소 연동 (설정 직접 저장 &amp; 즉시 조회)</h2>
+            <p class="muted">
+              Fine-grained Personal Access Token(권한: <code>Contents: Read &amp; write</code>, <code>Actions: Read &amp; write</code>)을 입력하면
+              웹에서 바로 <code>settings.json</code>을 커밋하고 RSI 재조회를 트리거할 수 있습니다. 토큰은 이 브라우저(<code>localStorage</code>)에만 저장됩니다.
+            </p>
+          </div>
+          <span id="ghConnectionBadge" class="badge badge-muted">토큰 미입력</span>
+        </div>
+
+        <div class="form-grid-3">
+          <label class="field">
+            <span>GitHub 저장소 (owner/repo)</span>
+            <input id="ghRepoInput" class="input" type="text" placeholder="예: username/SC_CCUWatch" />
+          </label>
+          <label class="field">
+            <span>브랜치</span>
+            <input id="ghBranchInput" class="input" type="text" value="main" placeholder="main" />
+          </label>
+          <label class="field">
+            <span>GitHub Personal Access Token (선택)</span>
+            <div class="input-group">
+              <input id="ghTokenInput" class="input" type="password" placeholder="github_pat_..." autocomplete="off" />
+              <button id="btnToggleToken" class="btn btn-ghost btn-sm" type="button">보기</button>
+            </div>
+          </label>
+        </div>
+
+        <div class="action-bar">
+          <button id="btnSaveToGithub" class="btn btn-primary" type="button">💾 GitHub에 settings.json 저장</button>
+          <button id="btnTriggerWorkflow" class="btn btn-accent" type="button">⚡ GitHub Actions 즉시 실행</button>
+          <button id="btnCopySettings" class="btn btn-ghost" type="button">📋 JSON 복사</button>
+          <button id="btnDownloadSettings" class="btn btn-ghost" type="button">⬇️ settings.json 다운로드</button>
+          <a id="btnOpenGithubEditor" class="btn btn-ghost hidden" href="#" target="_blank" rel="noopener noreferrer">GitHub 웹 편집 ↗</a>
+          <button id="btnResetDraft" class="btn btn-danger-ghost" type="button">↩️ 서버 설정으로 되돌리기</button>
+        </div>
+        <p id="ghStatusMsg" class="status-line muted"></p>
+      </section>
+
+      <div class="two-col">
+        <!-- Filter Settings -->
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h2>🎛️ 워본드 필터 조건</h2>
+              <p class="muted">값을 바꾸면 대시보드 결과가 브라우저에서 즉시 재계산됩니다.</p>
+            </div>
+          </div>
+          <div class="form-stack">
+            <div class="form-row">
+              <label class="field">
+                <span>최소 목표 정가 (USD)</span>
+                <input id="setMinMsrp" class="input" type="number" min="0" step="5" />
+              </label>
+              <label class="field">
+                <span>최소 기준 방식</span>
+                <select id="setMinExclusive" class="input">
+                  <option value="true">초과 (&gt;)</option>
+                  <option value="false">이상 (&gt;=)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span>최대 목표 정가 (USD)</span>
+                <input id="setMaxMsrp" class="input" type="number" min="0" step="5" />
+              </label>
+              <label class="field">
+                <span>최대 기준 방식</span>
+                <select id="setMaxInclusive" class="input">
+                  <option value="true">이하 (&lt;=)</option>
+                  <option value="false">미만 (&lt;)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span>최소 할인 폭 (USD)</span>
+                <input id="setMinDiscount" class="input" type="number" min="1" step="5" />
+              </label>
+              <label class="field">
+                <span>최대 실결제액 상한 (USD, 비우면 무제한)</span>
+                <input id="setMaxCash" class="input" type="number" min="0" step="5" placeholder="무제한" />
+              </label>
+            </div>
+
+            <label class="switch-row">
+              <input id="setRequireAlways" type="checkbox" />
+              <div>
+                <strong>상시 판매 함선 출발 필수</strong>
+                <div class="muted small">스토어 크레딧이 없을 때 한정 함선 출발 리스크를 차단합니다.</div>
+              </div>
+            </label>
+
+            <label class="switch-row">
+              <input id="setSkipOwned" type="checkbox" />
+              <div>
+                <strong>이미 보유한 목표 함선 CCU 제외</strong>
+                <div class="muted small">내 CCU 체인에 등록된 도착 함선은 신규 알림에서 제외합니다.</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Account & Target Ship Settings -->
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h2>🚀 계정 자산 &amp; 목표 함선</h2>
+              <p class="muted">단종 일정과 최종 업그레이드 킷 확보 상태를 관리합니다.</p>
+            </div>
+          </div>
+          <div class="form-stack">
+            <div class="form-row">
+              <label class="field">
+                <span>출발 베이스 함선 (LTI)</span>
+                <input id="setBaseName" class="input" list="shipCatalogList" />
+              </label>
+              <label class="field">
+                <span>베이스 함선 정가 (USD)</span>
+                <input id="setBaseMsrp" class="input" type="number" min="0" step="5" />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span>목표 함선명</span>
+                <input id="setTargetName" class="input" list="shipCatalogList" />
+              </label>
+              <label class="field">
+                <span>목표 정가 (USD)</span>
+                <input id="setTargetMsrp" class="input" type="number" min="0" step="5" />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span>단종 / 마감 예정일</span>
+                <input id="setDeadlineDate" class="input" type="date" />
+              </label>
+              <label class="field">
+                <span>D-day 알림 일수 (쉼표 구분)</span>
+                <input id="setDeadlineDays" class="input" type="text" placeholder="45, 30, 14, 7, 3, 1, 0" />
+              </label>
+            </div>
+
+            <label class="switch-row">
+              <input id="setFinalKitSecured" type="checkbox" />
+              <div>
+                <strong>최종 업그레이드 킷 확보 완료</strong>
+                <div class="muted small">체크하면 단종 D-day 알림 및 판매 중단 경고를 중지합니다.</div>
+              </div>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- Notification Toggles -->
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2>📣 알림 채널 설정 (GitHub Actions Secrets 연동)</h2>
+            <p class="muted">
+              보안을 위해 웹훅 URL과 봇 토큰은 이 화면이나 <code>settings.json</code>에 저장하지 않고,
+              GitHub 저장소의 <strong>Settings → Secrets and variables → Actions</strong>에 등록합니다.
+            </p>
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <label class="switch-row">
+            <input id="setDiscordEnabled" type="checkbox" />
+            <div>
+              <strong>Discord 웹훅 알림</strong>
+              <div class="muted small">Secret: <code>SC_DISCORD_WEBHOOK_URL</code></div>
+            </div>
+          </label>
+          <label class="switch-row">
+            <input id="setTelegramEnabled" type="checkbox" />
+            <div>
+              <strong>Telegram 봇 알림</strong>
+              <div class="muted small">Secrets: <code>SC_TELEGRAM_BOT_TOKEN</code>, <code>SC_TELEGRAM_CHAT_ID</code></div>
+            </div>
+          </label>
+          <label class="switch-row">
+            <input id="setNotifyEnded" type="checkbox" />
+            <div>
+              <strong>워본드 판매 종료 알림</strong>
+              <div class="muted small">감시 중이던 워본드가 내려가면 알림</div>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Always-Available Ships Editor -->
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2>🛡️ 상시 판매 함선 목록 (<span id="alwaysCount">0</span>척)</h2>
+            <p class="muted">워본드 CCU의 안전한 출발 함선 후보로 사용되는 상시 판매 함선 목록입니다.</p>
+          </div>
+          <div class="toolbar">
+            <input id="addAlwaysShipInput" class="input input-sm" list="shipCatalogList" placeholder="추가할 함선명..." />
+            <button id="btnAddAlwaysShip" class="btn btn-primary btn-sm" type="button">추가</button>
+          </div>
+        </div>
+        <div id="alwaysShipsTags" class="tag-cloud"></div>
+      </section>
+
+      <!-- Live JSON Preview -->
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2>📄 settings.json 미리보기</h2>
+            <p class="muted">현재 설정이 저장될 실제 JSON 내용입니다.</p>
+          </div>
+        </div>
+        <pre id="settingsJsonPreview" class="code-preview"></pre>
+      </section>
+    </section>
+  </main>
+
+  <datalist id="shipCatalogList"></datalist>
+
+  <footer class="footer">
+    <span>SC_CCUWatch • Powered by RSI Public Upgrade GraphQL API &amp; GitHub Pages / Actions</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

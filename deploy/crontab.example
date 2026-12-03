@@ -1,0 +1,9 @@
+# SC_CCUWatch Linux crontab 예시
+# 실행 권한 부여: chmod +x /path/to/SC_CCUWatch/deploy/run_cron.sh
+# 등록: crontab -e
+
+# 매시 5분, 35분마다 RSI 워본드 CCU 확인 (30분 간격)
+5,35 * * * * /path/to/SC_CCUWatch/deploy/run_cron.sh
+
+# 로그가 너무 커지지 않도록 매월 1일 자정에 로그 비우기 (선택)
+# 0 0 1 * * : > /path/to/SC_CCUWatch/logs/ccu_watch.log

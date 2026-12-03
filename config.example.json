@@ -1,0 +1,86 @@
+{
+  "account": {
+    "base_ship_name": "Skylark",
+    "base_ship_msrp_usd": 45,
+    "store_credit_usd": 0,
+    "owned_ccus": []
+  },
+  "target_ship": {
+    "name": "Constellation Mk IV Taurus",
+    "expected_msrp_usd": 200,
+    "deadline_date": "2027-01-27",
+    "deadline_alert_days": [45, 30, 14, 7, 3, 1, 0],
+    "final_kit_secured": false
+  },
+  "filters": {
+    "min_target_msrp_usd": 45,
+    "min_target_exclusive": true,
+    "max_target_msrp_usd": 200,
+    "max_target_inclusive": true,
+    "min_discount_usd": 5,
+    "require_always_available_from": true,
+    "max_cash_outlay_usd": null,
+    "skip_owned_targets": true
+  },
+  "notifications": {
+    "notify_on_ended": false,
+    "discord": {
+      "enabled": false,
+      "webhook_url": "YOUR_DISCORD_WEBHOOK_URL"
+    },
+    "telegram": {
+      "enabled": false,
+      "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+      "chat_id": "YOUR_TELEGRAM_CHAT_ID"
+    }
+  },
+  "always_available_ships": [
+    "Mustang Alpha",
+    "Pulse",
+    "Pulse LX",
+    "Dragonfly Black",
+    "Mustang Beta",
+    "STV",
+    "UTV",
+    "Aurora Mk II",
+    "C8X Pisces Expedition",
+    "Cutter",
+    "Mule",
+    "X1",
+    "100i",
+    "Ursa",
+    "Cyclone",
+    "Mustang Gamma",
+    "ROC",
+    "125a",
+    "300i",
+    "Avenger Stalker",
+    "Avenger Titan",
+    "Golem",
+    "Salvation",
+    "135c",
+    "315p",
+    "C8R Pisces",
+    "Intrepid",
+    "Reliant Kore",
+    "325a",
+    "Syulen",
+    "Arrow",
+    "ROC-DS",
+    "Nomad",
+    "Gladius",
+    "Hull A",
+    "Centurion",
+    "Cutlass Black",
+    "Freelancer",
+    "C1 Spirit",
+    "Freelancer DUR",
+    "Ballista",
+    "Freelancer MAX",
+    "Mantis",
+    "F7C Hornet Mk II",
+    "Prospector",
+    "Vulture",
+    "Constellation Mk IV Taurus"
+  ]
+}
