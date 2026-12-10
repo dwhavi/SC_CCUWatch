@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-03T14:41:10.550339+00:00",
+  "generated_at_utc": "2026-12-10T08:20:38.177413+00:00",
   "stats": {
     "total_from_ships": 245,
-    "total_to_ships": 58,
+    "total_to_ships": 62,
     "total_warbonds": 4,
     "matching_warbonds": 1
   },
@@ -109,7 +109,7 @@
     "has_warbond": false,
     "warbond_price_usd": null,
     "deadline_date": "2027-01-27",
-    "days_until_deadline": 55,
+    "days_until_deadline": 48,
     "target_kit_secured": false,
     "recommended_final_from_ships": [
       {
@@ -1724,10 +1724,12 @@
       67,
       84,
       90,
+      98,
       100,
       102,
       109,
       112,
+      120,
       134,
       139,
       143,
@@ -1752,18 +1754,20 @@
       242,
       244,
       265,
+      267,
       270,
       271,
       272,
+      276,
       280,
       295,
-      301,
       302,
       307,
       312,
       314,
       325,
       326,
+      328,
       329,
       330
     ]
