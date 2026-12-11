@@ -2,7 +2,7 @@ name: CCU Watch
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '23 */6 * * *'
   workflow_dispatch:
   push:
     paths:
