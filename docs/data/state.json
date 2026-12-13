@@ -1,6 +1,6 @@
 {
   "initialized": true,
-  "last_checked_utc": "2026-12-12T22:29:48.548938+00:00",
+  "last_checked_utc": "2026-12-13T13:38:11.990783+00:00",
   "active_deals": {
     "329:19759": {
       "target_ship_id": 329,
@@ -23,8 +23,17 @@
     "has_warbond": false,
     "warbond_price_cents": null
   },
-  "sent_deadline_milestones": [],
+  "sent_deadline_milestones": [
+    45
+  ],
   "recent_events": [
+    {
+      "timestamp_utc": "2026-12-13T13:38:11.990783+00:00",
+      "kind": "TARGET_DEADLINE",
+      "severity": "warning",
+      "title": "[단종 임박 D-45] Constellation Mk IV Taurus 최종 킷 확보 필요",
+      "summary": "Constellation Mk IV Taurus 단종 예정일(2027-01-27)까지 45일 남았습니다. 추천 최종 킷 출발 함선: F7C Hornet Mk II ($175), Prospector ($175), Vulture ($175) (실결제 $25)"
+    },
     {
       "timestamp_utc": "2026-12-03T14:41:10.550339+00:00",
       "kind": "NEW_WARBOND",
