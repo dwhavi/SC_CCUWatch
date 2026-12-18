@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-18T13:01:54.437948+00:00",
+  "generated_at_utc": "2026-12-18T22:12:26.156865+00:00",
   "stats": {
-    "total_from_ships": 246,
+    "total_from_ships": 242,
     "total_to_ships": 78,
     "total_warbonds": 4,
     "matching_warbonds": 1
@@ -527,11 +527,6 @@
         "msrp_cents": 3500
       },
       {
-        "id": 114,
-        "name": "MPUV Cargo",
-        "msrp_cents": 3500
-      },
-      {
         "id": 104,
         "name": "P-72 Archimedes",
         "msrp_cents": 3500
@@ -567,13 +562,8 @@
         "msrp_cents": 4000
       },
       {
-        "id": 113,
-        "name": "MPUV Personnel",
-        "msrp_cents": 4000
-      },
-      {
         "id": 268,
-        "name": "MPUV Tractor",
+        "name": "MPUV",
         "msrp_cents": 4000
       },
       {
@@ -1055,16 +1045,6 @@
         "id": 31,
         "name": "Freelancer DUR",
         "msrp_cents": 13500
-      },
-      {
-        "id": 185,
-        "name": "Anvil Ballista Dunestalker",
-        "msrp_cents": 14000
-      },
-      {
-        "id": 184,
-        "name": "Anvil Ballista Snowblind",
-        "msrp_cents": 14000
       },
       {
         "id": 13,
