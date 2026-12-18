@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-17T23:33:13.863263+00:00",
+  "generated_at_utc": "2026-12-18T05:38:16.956384+00:00",
   "stats": {
     "total_from_ships": 246,
     "total_to_ships": 78,
@@ -109,7 +109,7 @@
     "has_warbond": false,
     "warbond_price_usd": null,
     "deadline_date": "2027-01-27",
-    "days_until_deadline": 41,
+    "days_until_deadline": 40,
     "target_kit_secured": false,
     "recommended_final_from_ships": [
       {
@@ -897,13 +897,13 @@
         "msrp_cents": 8000
       },
       {
-        "id": 216,
-        "name": "Nomad",
+        "id": 225,
+        "name": "HM6 Spartan",
         "msrp_cents": 8000
       },
       {
-        "id": 225,
-        "name": "Spartan",
+        "id": 216,
+        "name": "Nomad",
         "msrp_cents": 8000
       },
       {
@@ -977,11 +977,6 @@
         "msrp_cents": 11000
       },
       {
-        "id": 233,
-        "name": "Centurion",
-        "msrp_cents": 11000
-      },
-      {
         "id": 56,
         "name": "Cutlass Black",
         "msrp_cents": 11000
@@ -999,6 +994,11 @@
       {
         "id": 121,
         "name": "Gladius Valiant",
+        "msrp_cents": 11000
+      },
+      {
+        "id": 233,
+        "name": "HM6 Centurion",
         "msrp_cents": 11000
       },
       {
@@ -1067,13 +1067,13 @@
         "msrp_cents": 14000
       },
       {
-        "id": 183,
-        "name": "Ballista",
+        "id": 13,
+        "name": "F7C-S Hornet Ghost Mk I",
         "msrp_cents": 14000
       },
       {
-        "id": 13,
-        "name": "F7C-S Hornet Ghost Mk I",
+        "id": 183,
+        "name": "HM6 Ballista",
         "msrp_cents": 14000
       },
       {
