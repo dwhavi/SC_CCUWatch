@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-20T21:46:50.139533+00:00",
+  "generated_at_utc": "2026-12-21T05:55:43.478921+00:00",
   "stats": {
     "total_from_ships": 242,
     "total_to_ships": 78,
@@ -109,7 +109,7 @@
     "has_warbond": false,
     "warbond_price_usd": null,
     "deadline_date": "2027-01-27",
-    "days_until_deadline": 38,
+    "days_until_deadline": 37,
     "target_kit_secured": false,
     "recommended_final_from_ships": [
       {
