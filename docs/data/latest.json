@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-22T14:22:53.413255+00:00",
+  "generated_at_utc": "2026-12-22T23:20:09.526066+00:00",
   "stats": {
-    "total_from_ships": 242,
-    "total_to_ships": 78,
-    "total_warbonds": 4,
-    "matching_warbonds": 1
+    "total_from_ships": 244,
+    "total_to_ships": 83,
+    "total_warbonds": 6,
+    "matching_warbonds": 2
   },
   "settings": {
     "account": {
@@ -146,6 +146,127 @@
   },
   "matching_warbonds": [
     {
+      "deal_key": "234:16858",
+      "target_ship_id": 234,
+      "target_name": "C1 Spirit",
+      "target_msrp_cents": 12500,
+      "target_msrp_usd": 125.0,
+      "sku_id": 16858,
+      "sku_title": "Warbond Edition",
+      "warbond_price_cents": 11500,
+      "warbond_price_usd": 115.0,
+      "discount_cents": 1000,
+      "discount_usd": 10.0,
+      "unlimited_stock": true,
+      "matches_filter": true,
+      "filter_reasons": [],
+      "roi_pct": 200.0,
+      "best_always_available_sources": [
+        {
+          "ship_id": 56,
+          "name": "Cutlass Black",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 16,
+          "name": "Freelancer",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        }
+      ],
+      "best_any_sources": [
+        {
+          "ship_id": 56,
+          "name": "Cutlass Black",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 16,
+          "name": "Freelancer",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 233,
+          "name": "HM6 Centurion",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 331,
+          "name": "M60",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 321,
+          "name": "Basher",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 110,
+          "name": "Buccaneer",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 188,
+          "name": "Gladius Pirate Edition",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 121,
+          "name": "Gladius Valiant",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        }
+      ]
+    },
+    {
       "deal_key": "329:19759",
       "target_ship_id": 329,
       "target_name": "Marauder",
@@ -208,6 +329,127 @@
     }
   ],
   "all_warbonds": [
+    {
+      "deal_key": "234:16858",
+      "target_ship_id": 234,
+      "target_name": "C1 Spirit",
+      "target_msrp_cents": 12500,
+      "target_msrp_usd": 125.0,
+      "sku_id": 16858,
+      "sku_title": "Warbond Edition",
+      "warbond_price_cents": 11500,
+      "warbond_price_usd": 115.0,
+      "discount_cents": 1000,
+      "discount_usd": 10.0,
+      "unlimited_stock": true,
+      "matches_filter": true,
+      "filter_reasons": [],
+      "roi_pct": 200.0,
+      "best_always_available_sources": [
+        {
+          "ship_id": 56,
+          "name": "Cutlass Black",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 16,
+          "name": "Freelancer",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        }
+      ],
+      "best_any_sources": [
+        {
+          "ship_id": 56,
+          "name": "Cutlass Black",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 16,
+          "name": "Freelancer",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 233,
+          "name": "HM6 Centurion",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 331,
+          "name": "M60",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 321,
+          "name": "Basher",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 110,
+          "name": "Buccaneer",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 188,
+          "name": "Gladius Pirate Edition",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 121,
+          "name": "Gladius Valiant",
+          "msrp_cents": 11000,
+          "msrp_usd": 110.0,
+          "cash_cost_cents": 500,
+          "cash_cost_usd": 5.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        }
+      ]
+    },
     {
       "deal_key": "329:19759",
       "target_ship_id": 329,
@@ -335,6 +577,89 @@
           "name": "Zeus Mk II MR",
           "msrp_cents": 19000,
           "msrp_usd": 190.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        }
+      ]
+    },
+    {
+      "deal_key": "223:16729",
+      "target_ship_id": 223,
+      "target_name": "400i",
+      "target_msrp_cents": 25000,
+      "target_msrp_usd": 250.0,
+      "sku_id": 16729,
+      "sku_title": "Warbond Edition",
+      "warbond_price_cents": 23000,
+      "warbond_price_usd": 230.0,
+      "discount_cents": 2000,
+      "discount_usd": 20.0,
+      "unlimited_stock": true,
+      "matches_filter": false,
+      "filter_reasons": [
+        "정가 $250 > 최대 $200"
+      ],
+      "roi_pct": 66.7,
+      "best_always_available_sources": [
+        {
+          "ship_id": 46,
+          "name": "Constellation Mk IV Taurus",
+          "msrp_cents": 20000,
+          "msrp_usd": 200.0,
+          "cash_cost_cents": 3000,
+          "cash_cost_usd": 30.0,
+          "is_always_available": true,
+          "is_currently_in_store": true
+        }
+      ],
+      "best_any_sources": [
+        {
+          "ship_id": 129,
+          "name": "Defender",
+          "msrp_cents": 22000,
+          "msrp_usd": 220.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 330,
+          "name": "Hyūn",
+          "msrp_cents": 22000,
+          "msrp_usd": 220.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 115,
+          "name": "Terrapin",
+          "msrp_cents": 22000,
+          "msrp_usd": 220.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": true
+        },
+        {
+          "ship_id": 310,
+          "name": "Hermes",
+          "msrp_cents": 22000,
+          "msrp_usd": 220.0,
+          "cash_cost_cents": 1000,
+          "cash_cost_usd": 10.0,
+          "is_always_available": false,
+          "is_currently_in_store": false
+        },
+        {
+          "ship_id": 283,
+          "name": "Terrapin Medic",
+          "msrp_cents": 22000,
+          "msrp_usd": 220.0,
           "cash_cost_cents": 1000,
           "cash_cost_usd": 10.0,
           "is_always_available": false,
@@ -677,6 +1002,11 @@
         "msrp_cents": 5000
       },
       {
+        "id": 324,
+        "name": "MFC",
+        "msrp_cents": 5000
+      },
+      {
         "id": 297,
         "name": "MTC",
         "msrp_cents": 5000
@@ -934,6 +1264,11 @@
       {
         "id": 150,
         "name": "Hawk",
+        "msrp_cents": 10000
+      },
+      {
+        "id": 323,
+        "name": "HM6 Auxilia",
         "msrp_cents": 10000
       },
       {
@@ -1725,6 +2060,7 @@
       129,
       134,
       139,
+      141,
       143,
       159,
       160,
@@ -1750,6 +2086,8 @@
       241,
       242,
       244,
+      251,
+      257,
       259,
       265,
       266,
@@ -1765,6 +2103,8 @@
       309,
       312,
       314,
+      323,
+      324,
       325,
       326,
       328,
@@ -1774,6 +2114,13 @@
     ]
   },
   "recent_events": [
+    {
+      "timestamp_utc": "2026-12-22T23:20:09.526066+00:00",
+      "kind": "NEW_WARBOND",
+      "severity": "deal",
+      "title": "[신규 워본드 CCU] C1 Spirit (-$10)",
+      "summary": "Cutlass Black ($110) -> C1 Spirit ($115 WB / 정가 $125, 실결제 $5, 할인 $10)"
+    },
     {
       "timestamp_utc": "2026-12-13T13:38:11.990783+00:00",
       "kind": "TARGET_DEADLINE",
