@@ -1,6 +1,6 @@
 {
   "initialized": true,
-  "last_checked_utc": "2026-12-26T13:28:09.209681+00:00",
+  "last_checked_utc": "2026-12-27T06:02:48.543134+00:00",
   "active_deals": {
     "234:16858": {
       "target_ship_id": 234,
@@ -60,5 +60,6 @@
       "title": "[신규 워본드 CCU] Marauder (-$15)",
       "summary": "C1 Spirit ($125) -> Marauder ($135 WB / 정가 $150, 실결제 $10, 할인 $15)"
     }
-  ]
+  ],
+  "consecutive_fetch_failures": 0
 }
