@@ -21,6 +21,12 @@ DEFAULT_CONFIG_PATH = BASE_DIR / "config.json"
 DEFAULT_SETTINGS_PATH = BASE_DIR / "settings.json"
 DEFAULT_STATE_PATH = BASE_DIR / "state.json"
 
+# RSI occasionally rejects a run outright (fast HTTP error on every retry).
+# Tolerate isolated fetch failures so one bad run does not fail the whole
+# workflow; only report failure after this many consecutive failed runs.
+# At the 6-hour schedule, 3 means roughly 12-18 hours of outage.
+MAX_CONSECUTIVE_FETCH_FAILURES = 3
+
 
 def resolve_config_path(explicit_path: Path | None) -> Path:
     if explicit_path is not None:
@@ -219,7 +225,30 @@ def main(argv: list[str] | None = None) -> int:
         snapshot = fetch_store_snapshot()
     except RsiApiError as exc:
         print(f"[ERROR] RSI API 조회 실패: {exc}", file=sys.stderr)
-        return 1
+        if args.dry_run or args.status or args.all_warbonds or args.init:
+            return 1
+        # Count consecutive failures in the state file. The workflow commits
+        # the state file after a successful (exit 0) run, so the counter
+        # survives between runs. Previous data (latest.json) is left as is.
+        try:
+            state = load_state(args.state)
+        except (OSError, json.JSONDecodeError):
+            return 1
+        failures = int(state.get("consecutive_fetch_failures") or 0) + 1
+        state["consecutive_fetch_failures"] = failures
+        save_state(args.state, state)
+        if failures >= MAX_CONSECUTIVE_FETCH_FAILURES:
+            print(
+                f"[ERROR] RSI API 조회가 {failures}회 연속 실패했습니다.",
+                file=sys.stderr,
+            )
+            return 1
+        print(
+            f"[WARN] RSI API 조회 실패 {failures}/{MAX_CONSECUTIVE_FETCH_FAILURES}회 연속. "
+            "이전 데이터를 유지하고 이번 실행은 성공으로 처리합니다.",
+            file=sys.stderr,
+        )
+        return 0
 
     now_utc = datetime.now(timezone.utc)
     report = analyze_snapshot(snapshot, config, today=date.today())

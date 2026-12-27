@@ -30,6 +30,7 @@ def load_state(state_path: Path) -> dict[str, Any]:
             "target_ship": None,
             "sent_deadline_milestones": [],
             "recent_events": [],
+            "consecutive_fetch_failures": 0,
         }
     with state_path.open("r", encoding="utf-8") as f:
         data = json.load(f)
@@ -38,6 +39,7 @@ def load_state(state_path: Path) -> dict[str, Any]:
     data.setdefault("target_ship", None)
     data.setdefault("sent_deadline_milestones", [])
     data.setdefault("recent_events", [])
+    data.setdefault("consecutive_fetch_failures", 0)
     return data
 
 
@@ -197,6 +199,8 @@ def diff_and_build_next_state(
         "target_ship": next_target_state,
         "sent_deadline_milestones": sorted(sent_milestones, reverse=True),
         "recent_events": combined_recent,
+        # A successful fetch resets the consecutive-failure counter.
+        "consecutive_fetch_failures": 0,
     }
     return events, next_state
 

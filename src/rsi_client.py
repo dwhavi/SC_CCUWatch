@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -146,11 +147,37 @@ def parse_snapshot(payload: dict[str, Any]) -> StoreSnapshot:
     return StoreSnapshot(from_ships=from_ships, to_ships=tuple(to_ships))
 
 
+def _describe_error(exc: Exception) -> str:
+    """Human-readable error description including the HTTP status when present."""
+    if isinstance(exc, urllib.error.HTTPError):
+        detail = f"HTTP {exc.code} {exc.reason}"
+        try:
+            body = exc.read(500).decode("utf-8", errors="replace").strip()
+        except Exception:
+            body = ""
+        if body:
+            detail += f" | body: {body[:300]}"
+        return detail
+    return f"{type(exc).__name__}: {exc}"
+
+
+def _retry_after_sec(exc: Exception) -> float | None:
+    """Server-provided Retry-After delay (seconds), capped, when present."""
+    if isinstance(exc, urllib.error.HTTPError) and exc.headers is not None:
+        raw = exc.headers.get("Retry-After")
+        if raw:
+            try:
+                return min(max(float(raw), 0.0), 120.0)
+            except ValueError:
+                return None
+    return None
+
+
 def fetch_store_snapshot(
     url: str = RSI_UPGRADE_GRAPHQL_URL,
     timeout_sec: int = 20,
-    retries: int = 3,
-    retry_delay_sec: float = 2.0,
+    retries: int = 5,
+    retry_delay_sec: float = 5.0,
 ) -> StoreSnapshot:
     """Fetch current upgradeable ships and SKUs from RSI Pledge Store."""
     body = json.dumps(
@@ -172,8 +199,9 @@ def fetch_store_snapshot(
         "Referer": "https://robertsspaceindustries.com/pledge",
     }
 
+    attempts = max(1, retries)
     last_error: Exception | None = None
-    for attempt in range(1, max(1, retries) + 1):
+    for attempt in range(1, attempts + 1):
         req = urllib.request.Request(url, data=body, headers=headers, method="POST")
         try:
             with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
@@ -182,7 +210,23 @@ def fetch_store_snapshot(
             return parse_snapshot(payload)
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RsiApiError) as exc:
             last_error = exc
-            if attempt < retries:
-                time.sleep(retry_delay_sec * attempt)
+            # Log every failed attempt with its HTTP status so the next
+            # failure is diagnosable from the workflow log alone.
+            print(
+                f"[WARN] RSI API attempt {attempt}/{attempts} failed: {_describe_error(exc)}",
+                file=sys.stderr,
+            )
+            if attempt < attempts:
+                # Exponential backoff: 5s, 10s, 20s, 40s with the defaults.
+                # A server Retry-After hint (e.g. on 429) takes precedence
+                # when it asks for a longer wait.
+                delay = retry_delay_sec * (2 ** (attempt - 1))
+                retry_after = _retry_after_sec(exc)
+                if retry_after is not None:
+                    delay = max(delay, retry_after)
+                time.sleep(delay)
 
-    raise RsiApiError(f"Failed to fetch RSI store snapshot after {retries} attempts: {last_error}")
+    raise RsiApiError(
+        f"Failed to fetch RSI store snapshot after {attempts} attempts: "
+        f"{_describe_error(last_error) if last_error else 'unknown error'}"
+    )

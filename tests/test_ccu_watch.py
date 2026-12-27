@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
+import io
 import json
 import tempfile
 import unittest
+import urllib.error
 from datetime import date, datetime, timezone
 from pathlib import Path
+from unittest import mock
 
+import ccu_watch
 from src.analyzer import analyze_snapshot
 from src.notifier import build_discord_payload, build_telegram_text
-from src.rsi_client import parse_snapshot
+from src.rsi_client import RsiApiError, fetch_store_snapshot, parse_snapshot
 from src.state import diff_and_build_next_state, load_state, save_state
 from src.web_export import build_web_payload, sanitize_settings
 
@@ -277,6 +281,64 @@ class TestCcuWatch(unittest.TestCase):
         self.assertEqual(len(payload["recent_events"]), 1)
         self.assertGreater(len(payload["catalog"]["from_ships"]), 0)
         self.assertEqual(sanitize_settings(cfg)["notifications"]["discord"], {"enabled": True})
+
+
+class TestFetchRetry(unittest.TestCase):
+    def _http_error(self, code: int, headers: dict | None = None) -> urllib.error.HTTPError:
+        import email.message
+
+        msg = email.message.Message()
+        for key, value in (headers or {}).items():
+            msg[key] = value
+        return urllib.error.HTTPError(
+            url="https://example.invalid/graphql",
+            code=code,
+            msg="error",
+            hdrs=msg,
+            fp=io.BytesIO(b"blocked"),
+        )
+
+    def test_retries_five_times_with_exponential_backoff_and_logs_status(self) -> None:
+        errors = [self._http_error(403) for _ in range(5)]
+        with (
+            mock.patch("src.rsi_client.urllib.request.urlopen", side_effect=errors),
+            mock.patch("src.rsi_client.time.sleep") as sleep,
+            mock.patch("sys.stderr", new_callable=io.StringIO) as stderr,
+        ):
+            with self.assertRaises(RsiApiError) as ctx:
+                fetch_store_snapshot()
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [5.0, 10.0, 20.0, 40.0])
+        self.assertIn("HTTP 403", stderr.getvalue())
+        self.assertIn("HTTP 403", str(ctx.exception))
+
+    def test_retry_after_header_extends_wait(self) -> None:
+        errors = [self._http_error(429, {"Retry-After": "60"}), self._http_error(429)]
+        with (
+            mock.patch("src.rsi_client.urllib.request.urlopen", side_effect=errors),
+            mock.patch("src.rsi_client.time.sleep") as sleep,
+            mock.patch("sys.stderr", new_callable=io.StringIO),
+        ):
+            with self.assertRaises(RsiApiError):
+                fetch_store_snapshot(retries=2)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [60.0])
+
+
+class TestConsecutiveFetchFailures(unittest.TestCase):
+    def test_isolated_failures_tolerated_until_threshold(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "state.json"
+            argv = ["--config", "settings.json", "--state", str(state_path)]
+            with mock.patch.object(
+                ccu_watch, "fetch_store_snapshot", side_effect=RsiApiError("boom")
+            ):
+                # Runs 1 and 2: tolerated, counter persisted in state.
+                self.assertEqual(ccu_watch.main(argv), 0)
+                self.assertEqual(load_state(state_path)["consecutive_fetch_failures"], 1)
+                self.assertEqual(ccu_watch.main(argv), 0)
+                self.assertEqual(load_state(state_path)["consecutive_fetch_failures"], 2)
+                # Run 3: threshold reached, workflow failure reported.
+                self.assertEqual(ccu_watch.main(argv), 1)
+                self.assertEqual(load_state(state_path)["consecutive_fetch_failures"], 3)
 
 
 if __name__ == "__main__":
